@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ksyncode • Antar Jemput Anak Sekolah Balikpapan</title>
+    <meta
+      name="description"
+      content="Coba rute, hitung biaya antar jemput sekolah di Balikpapan dan pantau perjalanan dalam demo interaktif ksyncode."
+    />
+    <link rel="preload" href="jakarta.ttf" as="font" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header id="atas">
+      <img
+        class="art"
+        src="pagi.webp"
+        alt="Ilustrasi mobil jemputan kuning di jalan perbukitan Balikpapan"
+        fetchpriority="high"
+      />
+      <nav>
+        <a class="logo" href="#atas"
+          ><svg viewBox="0 0 56 48" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="3.6" stroke-linejoin="round">
+              <path
+                fill="#ffbf26"
+                d="M6 36V13Q6 6 13 6H36Q41 6 43 11L50 24V36Z"
+              />
+              <path fill="white" d="M12 13H23V24H12ZM30 13H43L49 24H30Z" />
+              <circle cx="16" cy="37" r="5" />
+              <circle cx="41" cy="37" r="5" />
+            </g></svg
+          >ksyncode</a
+        >
+        <div id="links">
+          <a href="#atas">Beranda</a><a href="#rute">Rute & Tarif</a
+          ><a href="#cara">Cara Kerja</a><a href="#bantuan">Bantuan</a>
+        </div>
+        <button class="dark" data-open="family">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21a8 8 0 0 1 16 0" /></svg
+          >Portal Orang Tua
+        </button>
+        <button
+          id="menu"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="links"
+        >
+          ☰
+        </button>
+      </nav>
+      <div class="intro">
+        <div class="location">
+          <svg viewBox="0 0 24 24">
+            <path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z" />
+            <circle cx="12" cy="10" r="2.8" /></svg
+          >Balikpapan, Kalimantan Timur
+        </div>
+        <h1>
+          Antar jemput<br />anak
+          <span
+            >sekolah<svg viewBox="0 0 300 24" preserveAspectRatio="none">
+              <path
+                fill="#ffbc14"
+                d="M1 19Q119 -8 280 7Q305 10 294 17Q159 10 5 24Z"
+              /></svg></span
+          >.
+        </h1>
+        <p>
+          Atur jadwal jemput dan pantau perjalanan anak dari depan rumah sampai
+          gerbang sekolah.
+        </p>
+        <div class="actions">
+          <a class="btn" href="#rute"
+            >Cek Rute & Tarif
+            <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></svg></a
+          ><button class="plain" data-open="trip">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <path fill="currentColor" d="M10 8l6 4-6 4Z" /></svg
+            >Lihat Demo
+          </button>
+        </div>
+      </div>
+      <svg class="plane" viewBox="0 0 180 105" aria-hidden="true">
+        <path
+          d="M2 101C64 102 102 37 69 46S75 105 127 39"
+          stroke-dasharray="5 6"
+          stroke-width="2"
+        />
+        <path fill="#fffdf4" d="M108 23 174 4 153 58 137 39 121 49 124 33Z" />
+        <path d="m124 33 50-29-37 35-16 10Z" fill="#ffc328" />
+      </svg>
+    </header>
+    <main>
+      <section id="rute">
+        <div class="heading">
+          <h2>Mau dijemput di mana?</h2>
+          <small>Simulasi tarif • Balikpapan</small>
+        </div>
+        <form id="finder">
+          <label
+            ><svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="8" />
+              <circle cx="12" cy="12" r="3" />
+              <path d="M12 1v3m0 16v3M1 12h3m16 0h3" /></svg
+            >Area jemput<select id="area" required></select
+          ></label>
+          <label
+            ><svg viewBox="0 0 24 24">
+              <path d="M2 9 12 2l10 7v12H2ZM9 21v-7h6v7" />
+              <circle cx="12" cy="9" r="1" /></svg
+            >Sekolah tujuan<select id="school" required></select
+          ></label>
+          <label
+            ><svg viewBox="0 0 24 24"><path d="M3 7h18l-4-4M21 17H3l4 4" /></svg
+            >Jenis perjalanan<select id="kind">
+              <option>Pulang pergi</option>
+              <option>Berangkat saja</option>
+              <option>Pulang saja</option>
+            </select></label
+          >
+          <button class="dark">
+            <svg viewBox="0 0 24 24">
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15 15 6 6" /></svg
+            >Cari Rute
+          </button>
+        </form>
+      </section>
+      <section id="cara">
+        <div>
+          <h2>Dari rumah sampai bel masuk.</h2>
+          <p>
+            Ikuti perjalanan pagi Nara. Pilih salah satu waktu untuk melihat
+            kabar yang diterima keluarga.
+          </p>
+          <button class="dark" data-open="trip">Pantau perjalanan</button>
+        </div>
+        <div id="steps"></div>
+      </section>
+      <section id="bantuan">
+        <h2>Sering ditanyakan</h2>
+        <div>
+          <details>
+            <summary>Kalau anak izin, bagaimana?</summary>
+            <p>
+              Buka Portal Orang Tua, pilih Jadwal lalu tandai hari saat anak
+              tidak ikut. Izin bisa dibatalkan dari menu yang sama.
+            </p>
+          </details>
+          <details>
+            <summary>Siapa yang boleh menerima anak?</summary>
+            <p>
+              Di demo ini orang tua memilih penerima dari daftar keluarga.
+              Pengemudi mencocokkan penerima dan memasukkan PIN dari portal saat
+              tiba. Jika data tidak cocok, serah terima ditunda dan pengemudi
+              bisa melapor ke operator.
+            </p>
+          </details>
+          <details>
+            <summary>Apa bedanya paket harian dan bulanan?</summary>
+            <p>
+              Paket harian berlaku untuk satu tanggal. Paket bulanan mencakup 20
+              hari sekolah mulai dari tanggal pilihan, tanpa Sabtu dan Minggu.
+              Izin tidak mengubah harga paket.
+            </p>
+          </details>
+          <details>
+            <summary>Apakah sudah bisa pesan sungguhan?</summary>
+            <p>
+              Ini proyek portofolio. Nama, sekolah, waktu, lokasi, harga, dan
+              transaksi hanya contoh. Semua perubahan disimpan di browser ini.
+              Hindari memasukkan data pribadi.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <strong>ksyncode</strong><span>Demo antar jemput sekolah</span
+      ><button data-open="driver">Pengemudi</button
+      ><button data-open="ops">Operator</button
+      ><button data-open="reset">Reset demo</button>
+    </footer>
+    <dialog aria-labelledby="title">
+      <button aria-label="Tutup" id="close">×</button>
+      <div id="screen"></div>
+    </dialog>
+  </body>
+</html>
