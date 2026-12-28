@@ -32,12 +32,10 @@ input {
 a {
   text-decoration: none;
 }
-a:hover,
-summary:hover {
+a:hover {
   color: var(--blue);
 }
 button,
-summary,
 select,
 input[type="range"] {
   cursor: pointer;
@@ -144,52 +142,6 @@ nav button span {
 #menu {
   display: none;
 }
-#rute {
-  display: grid;
-  grid-template-columns: 44% 56%;
-  border-bottom: 1px solid var(--line);
-}
-.desk {
-  padding: clamp(36px, 3.65vw, 84px) 5vw;
-  align-self: center;
-}
-.city {
-  font-size: clamp(13px, 1vw, 20px);
-  font-weight: 750;
-  gap: 6px;
-}
-.city svg {
-  stroke: var(--blue);
-  stroke-width: 2.5;
-  fill: none;
-  width: 1.42em;
-}
-time {
-  border-left: 1px solid var(--line);
-  padding-left: 12px;
-  margin-left: 6px;
-  color: #505966;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-h1 {
-  font-size: 6.65vw;
-  margin: 0.26em 0 0.2em;
-  letter-spacing: -0.061em;
-  line-height: 0.99;
-}
-h1 span {
-  color: var(--blue);
-}
-p {
-  font-size: clamp(16px, 1.25vw, 24px);
-  max-width: 24em;
-  color: #464e5a;
-  letter-spacing: -0.02em;
-}
-#finder {
-  margin-top: clamp(22px, 2vw, 48px);
-}
 #finder label {
   display: grid;
   align-items: center;
@@ -227,34 +179,12 @@ p {
 #finder select:hover {
   color: var(--blue);
 }
-#finder button {
-  width: 100%;
-  justify-content: space-between;
-  margin-top: 1.1vw;
-  min-height: clamp(54px, 4.38vw, 92px);
-  font-size: clamp(17px, 1.3vw, 28px);
-}
 #finder button span {
   font-size: 1.6em;
   transition: transform 0.25s;
 }
 #finder button:hover span {
   transform: translateX(6px);
-}
-.map {
-  position: relative;
-  overflow: hidden;
-  background: #e6e8df;
-  isolation: isolate;
-  border-left: 1px solid var(--line);
-  font-size: clamp(13px, 1.01vw, 23px);
-}
-.atlas {
-  position: absolute;
-  width: 100%;
-  aspect-ratio: 8/7;
-  top: 47%;
-  transform: translateY(-50%);
 }
 .town {
   width: 100%;
@@ -315,8 +245,9 @@ p {
 .player {
   position: absolute;
   bottom: 5%;
-  left: 7%;
-  width: 86%;
+  left: calc(var(--space) / 2);
+  transform: translateX(-50%);
+  width: min(calc(var(--space) - 6vw), 570px);
   padding: 1.15em 1.45em;
   background: white;
   box-shadow: 0 7px 32px #05296320;
@@ -355,84 +286,6 @@ p {
 output {
   font-weight: 750;
   font-variant-numeric: tabular-nums;
-}
-#cara,
-#bantuan {
-  display: grid;
-  grid-template-columns: 44% 56%;
-  padding: 6vw 5vw;
-  gap: 2vw;
-}
-#cara {
-  background: var(--blue);
-  color: white;
-}
-h2 {
-  font-size: clamp(38px, 4vw, 100px);
-}
-#cara p {
-  color: white;
-  margin: 1.4em 0;
-  max-width: 19em;
-}
-#cara button {
-  background: white;
-  color: var(--ink);
-}
-#steps button {
-  display: grid;
-  grid-template-columns: 25% 1fr auto;
-  width: 96%;
-  background: none;
-  color: white;
-  border-top: 1px solid #ffffff70;
-  border-radius: 0;
-  text-align: left;
-  padding: 1.05em 0;
-  font-size: clamp(16px, 1.47vw, 30px);
-}
-#steps button:after {
-  content: "↗";
-}
-#steps button:hover {
-  transform: translateX(7px);
-}
-#steps span {
-  font-variant-numeric: tabular-nums;
-  color: #fff297;
-}
-details {
-  width: 96%;
-  border-bottom: 1px solid var(--line);
-}
-summary {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 20px 0;
-  list-style: none;
-  font-weight: 750;
-  font-size: clamp(17px, 1.4vw, 26px);
-}
-summary:after {
-  content: "+";
-}
-details[open] summary:after {
-  content: "−";
-}
-details p {
-  padding-bottom: 24px;
-  max-width: 40em;
-}
-footer {
-  background: var(--ink);
-  color: white;
-  padding: 3vw 5vw;
-  flex-wrap: wrap;
-  font-size: 14px;
-}
-footer span {
-  margin-right: auto;
 }
 body:has(dialog[open]) {
   overflow: hidden;
@@ -550,15 +403,167 @@ progress {
 [role="alert"] {
   color: #952500;
 }
+#links button {
+  padding: 0 10px;
+  background: transparent;
+  color: var(--ink);
+  font-size: inherit;
+}
+#links button:hover {
+  color: var(--blue);
+}
+#rute {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: max(51vw, calc(100svh - clamp(76px, 6.2vw, 114px) - 64px));
+  padding: 3vw 5vw;
+}
+.desk {
+  width: clamp(360px, 33vw, 700px);
+  filter: drop-shadow(0 10px 22px #19284124);
+  font-size: clamp(14px, 1.08vw, 22px);
+}
+.ticketHead {
+  background: var(--blue);
+  color: white;
+  padding: 1.45em 1.85em 1.8em;
+  position: relative;
+  border-radius: 20px 20px 0 0;
+}
+.city {
+  font-size: 0.97em;
+  justify-content: space-between;
+  font-weight: 700;
+  margin-bottom: 1.45em;
+}
+time {
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+h1 {
+  line-height: 0.96;
+  letter-spacing: -0.067em;
+  font-size: 3.55em;
+}
+.stamp {
+  position: absolute;
+  right: 1.85em;
+  bottom: 1.8em;
+  background: #ffdf4f;
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 0.48em 0.72em;
+  line-height: 1.2;
+}
+.stamp strong {
+  font-size: 1.65em;
+  display: block;
+  letter-spacing: -0.055em;
+}
+.stamp small {
+  font-weight: 750;
+}
+#finder {
+  background: var(--paper);
+  padding: 0.55em 1.85em 1.65em;
+  border-radius: 0 0 20px 20px;
+  mask:
+    radial-gradient(
+        circle at left calc(100% - 10.3em),
+        transparent 12px,
+        black 13px
+      )
+      intersect,
+    radial-gradient(
+      circle at right calc(100% - 10.3em),
+      transparent 12px,
+      black 13px
+    );
+}
+#finder label:first-child {
+  border: 0;
+}
+.tear {
+  border-top: 2px dashed #babcba;
+  margin: 0.45em -0.7em 0;
+}
+.price {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 5.35em;
+  color: #424c58;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.price strong {
+  display: block;
+  font-size: 1.75em;
+  color: var(--ink);
+  letter-spacing: -0.05em;
+  line-height: 1.2;
+}
+#when {
+  text-align: right;
+  font-size: 0.91em;
+  line-height: 1.7;
+  font-variant-numeric: tabular-nums;
+}
+#finder button {
+  width: 100%;
+  justify-content: space-between;
+  margin: 0;
+  height: 3em;
+  min-height: 0;
+  font-size: 1.1em;
+}
+.map {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: #e6e8df;
+  font-size: clamp(13px, 1.01vw, 23px);
+  --space: calc(95vw - clamp(360px, 33vw, 700px));
+}
+.atlas {
+  position: absolute;
+  width: min(var(--space), 108vh);
+  left: calc(var(--space) / 2);
+  aspect-ratio: 8/7;
+  top: 46%;
+  transform: translate(-50%, -50%);
+}
+footer {
+  padding: 8px 5%;
+  background: var(--paper);
+  font-size: 14px;
+  flex-wrap: wrap;
+  gap: 0;
+}
+footer span {
+  margin-right: auto;
+  color: #4c5666;
+}
+footer button {
+  padding: 0 12px;
+}
 @media (max-width: 1020px) {
-  .desk {
-    padding-inline: 4vw;
+  #links {
+    gap: 0;
+  }
+  nav {
+    padding-inline: 3%;
   }
   .player {
-    left: 4%;
-    width: 92%;
-    gap: 10px;
-    padding: 12px;
+    padding: 10px;
+    gap: 9px;
+  }
+  .station b {
+    font-size: 12px;
   }
 }
 @media (max-width: 800px) {
@@ -600,42 +605,69 @@ progress {
     min-width: 44px;
     font-size: 21px;
   }
-  #rute,
-  #cara,
-  #bantuan {
-    display: block;
+  #links button {
+    justify-content: flex-start;
+  }
+  #rute {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 0;
+    background: #e8e9df;
   }
   .desk {
-    padding: 28px 6% 26px;
+    width: min(94%, 520px);
+    font-size: 14px;
+    margin: 0 auto 20px;
+    order: 2;
+  }
+  .map {
+    position: relative;
+    z-index: 0;
+    width: 100%;
+    height: min(calc(73vw + 62px), 540px);
+    order: 1;
+    --space: 100vw;
+  }
+  .atlas {
+    top: 45%;
+    width: min(95%, 620px);
+  }
+  .ticketHead {
+    padding: 16px 20px 20px;
   }
   h1 {
-    font-size: clamp(52px, 12vw, 72px);
-    margin: 16px 0 12px;
+    font-size: 2.2em;
   }
   h1 br {
     display: none;
   }
-  h1 span:before {
-    content: " ";
+  h1 br + span {
+    margin-left: 0.22em;
   }
-  .desk p {
-    max-width: 31em;
+  .stamp {
+    right: 18px;
+    bottom: 17px;
+    font-size: 11px;
+  }
+  .stamp small {
+    display: none;
+  }
+  .city {
+    margin-bottom: 12px;
+    font-size: 12px;
   }
   #finder {
-    margin-top: 18px;
+    padding-inline: 20px;
   }
   #finder label {
-    min-height: 51px;
+    min-height: 48px;
   }
-  #finder button {
-    margin-top: 10px;
+  #when {
+    font-size: 12px;
   }
-  .map {
-    height: calc(72vw + 90px);
-    border: 0;
-  }
-  .atlas {
-    top: 44%;
+  .price strong {
+    font-size: 1.55em;
   }
   .station b {
     font-size: clamp(11px, 2.9vw, 16px);
@@ -648,27 +680,21 @@ progress {
     width: 15%;
   }
   .player {
-    bottom: 14px;
+    padding: 8px 12px;
+    bottom: 10px;
     font-size: 12px;
   }
-  #cara,
-  #bantuan {
-    padding: 44px 6%;
-  }
-  #steps,
-  #bantuan > div {
-    margin-top: 32px;
-  }
-  #steps button,
-  details {
-    width: 100%;
-  }
   footer {
-    padding: 26px 5%;
-    gap: 6px;
+    padding: 12px 5%;
+    gap: 4px;
   }
   footer span {
     width: 100%;
+    font-size: 12px;
+  }
+  footer button {
+    font-size: 13px;
+    padding: 0 5px;
   }
   #screen {
     padding: 26px 18px;
@@ -677,20 +703,22 @@ progress {
     font-size: 27px;
   }
 }
-@media (max-width: 380px) {
-  .brand {
-    font-size: 19px;
+@media (max-width: 400px) {
+  h1 {
+    font-size: 7vw;
+  }
+  .player {
+    font-size: 11px;
+    gap: 6px;
+  }
+  #when {
+    font-size: 11px;
+  }
+  .price strong {
+    font-size: 1.4em;
   }
   nav button.dark span {
     display: none;
-  }
-  .player {
-    padding: 9px;
-    gap: 7px;
-    font-size: 11px;
-  }
-  .player strong {
-    font-size: 11px;
   }
 }
 @media (max-width: 360px) {

@@ -15,7 +15,6 @@
     [630, 238],
     [579, 207],
   ];
-  const startTimes = [375, 365, 380, 355, 370, 360, 345];
   const route = $("route"),
     slider = $("travel"),
     play = $("play");
@@ -47,18 +46,8 @@
       (reverse ? -1 : 1) * (1 - progress) * lengthPx;
     slider.value = Math.round(progress * 100);
     const departure = reverse ? 840 : startTimes[$("area").selectedIndex];
-    const min =
-      departure +
-      Math.round(
-        progress *
-          (410 -
-            startTimes[$("area").selectedIndex] +
-            $("school").selectedIndex * 3),
-      );
-    $("eta").textContent =
-      String(Math.floor(min / 60)).padStart(2, "0") +
-      "." +
-      String(min % 60).padStart(2, "0");
+    const min = departure + Math.round(progress * tripInfo().duration);
+    $("eta").textContent = formatTime(min);
     $("status").textContent =
       progress === 1
         ? reverse

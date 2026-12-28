@@ -86,12 +86,6 @@ const fmt = (d) =>
   });
 $("area").innerHTML = options(areas);
 $("school").innerHTML = options(schools);
-$("steps").innerHTML = morning
-  .map(
-    (m, i) =>
-      `<button data-open="step${i}"><span>${times[i]}</span>${m}</button>`,
-  )
-  .join("");
 $("menu").onclick = () =>
   $("menu").setAttribute("aria-expanded", $("links").classList.toggle("show"));
 $("links").onclick = () => {
@@ -121,26 +115,41 @@ $("finder").onsubmit = (e) => {
   e.preventDefault();
   go("quote");
 };
-function quote() {
+const startTimes = [375, 365, 380, 355, 370, 360, 345];
+function formatTime(min) {
+  return (
+    String(Math.floor(min / 60)).padStart(2, "0") +
+    "." +
+    String(min % 60).padStart(2, "0")
+  );
+}
+function tripInfo() {
   const ai = $("area").selectedIndex,
     si = $("school").selectedIndex,
     k = $("kind").selectedIndex;
   const fare = (18000 + 2000 * Math.abs(ai - si)) * (k ? 1 : 1.6);
+  const pickup = formatTime(startTimes[ai]);
+  const time = [pickup + " & 14.00", pickup, "14.00"][k] + " WITA";
+  const duration = 410 - startTimes[ai] + si * 3;
+  return { ai, si, k, fare, time, duration };
+}
+function ticket() {
+  const { ai, si, fare, time, duration } = tripInfo();
+  $("number").textContent = String.fromCharCode(65 + ai) + "0" + (si + 1);
+  $("cost").textContent = money(
+    Math.round(fare * ($("plan").selectedIndex ? 1 : 16)),
+  );
+  $("when").innerHTML = time + "<br>" + duration + " menit per arah";
+}
+$("finder").addEventListener("change", ticket);
+ticket();
+function quote() {
+  const { ai, si, k, fare, time } = tripInfo();
   const route =
       k === 2
         ? schools[si] + " → " + areas[ai]
         : areas[ai] + (k ? " → " : " ↔ ") + schools[si],
     kind = $("kind").value;
-  const pickup = [
-    "06.15",
-    "06.05",
-    "06.20",
-    "05.55",
-    "06.10",
-    "06.00",
-    "05.45",
-  ][ai];
-  const time = [pickup + " & 14.00", pickup, "14.00"][k] + " WITA";
   show(
     "Pilihan jemputan",
     note(route, kind + " · " + time) +
@@ -150,6 +159,11 @@ function quote() {
  <label>Penumpang contoh<select id="kids">${options(["Nara", "Bima", "Nara & Bima"])}</select></label>
  <div id="total" aria-live="polite"></div>${consent("Saya paham ini pesanan simulasi.")}${error()}<button>Ajukan jemputan</button></form>`,
   );
+  $("pack").selectedIndex = $("plan").selectedIndex;
+  $("pack").onchange = () => {
+    $("plan").selectedIndex = $("pack").selectedIndex;
+    ticket();
+  };
   let order;
   function calculate() {
     const daily = $("pack").selectedIndex,
@@ -273,7 +287,7 @@ function schedule() {
   show(
     "Jadwal & izin",
     active.length
-      ? "<p>Pilih hari saat semua anak di pesanan ini tidak ikut jemputan.</p>" +
+      ? "<p>Pilih Izin untuk melewatkan satu hari bagi semua anak di pesanan itu. Izin bisa dibatalkan dan tidak mengubah tarif.</p>" +
           active
             .map(
               (o) =>
@@ -317,7 +331,7 @@ function tracking() {
 function guardian() {
   show(
     "Penerima di rumah",
-    note(
+    "<p>Pengemudi mencocokkan nama penerima dan PIN sebelum menyerahkan anak. Jika berbeda, pengemudi menunggu arahan operator.</p>" + note(
       families[db.guardian],
       db.phase === 4
         ? "PIN sudah digunakan"
@@ -483,8 +497,8 @@ function go(action) {
   if (["play", "next"].includes(action)) return;
   clearInterval(timer);
   timer = null;
-  if (action.startsWith("step") || action === "trip") {
-    preview = Number(action.slice(4)) || 0;
+  if (action === "trip") {
+    preview = 0;
     return demo();
   }
   if (/^(ok|no|id)\d+$/.test(action)) selected = +action.slice(2);

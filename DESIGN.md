@@ -1,3 +1,3 @@
 # Jemputan sekolah
 
-Gunakan bahasa visual papan rute angkutan kota. Layar utama memasangkan formulir dengan peta skematis yang mengikuti pilihan keluarga. Ponsel mengurutkan pilihan, peta, jadwal contoh dan bantuan. Biru kobalt menunjukkan arah, kuning menandai kendaraan. Plus Jakarta Sans tegak dengan angka tabular menjaga jam mudah dibandingkan. Tanpa foto stok, ilustrasi hasil generator atau data anak sungguhan. Rute fiktif, waktu setempat WITA. Kendaraan bergerak hanya setelah pengguna menekan putar atau menggeser posisi.
+Peta menjadi ruang utama. Tiket biru dengan sisi berlubang menyatukan pilihan rute dan tarif. Huruf rute mengikuti area rumah, angka mengikuti sekolah. Pada ponsel peta tampil di atas tiket. Bantuan mengikuti tindakan pada formulir, jadwal, atau serah terima. Plus Jakarta Sans tegak dan angka tabular membuat waktu mudah dibandingkan. Semua lokasi, tarif dan jadwal merupakan contoh. Animasi diputar atas permintaan.

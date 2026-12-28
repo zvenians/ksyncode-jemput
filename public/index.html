@@ -33,8 +33,9 @@
         >ksyncode</a
       >
       <div id="links">
-        <a href="#rute">Rute & tarif</a><a href="#cara">Cara kerja</a
-        ><a href="#bantuan">Bantuan</a>
+        <button data-open="trip">Perjalanan Nara</button>
+        <button data-open="schedule">Jadwal & izin</button>
+        <button data-open="guardian">Penerima & PIN</button>
       </div>
       <button data-open="family" class="dark">
         Portal Orang Tua <span aria-hidden="true">↗</span>
@@ -51,14 +52,13 @@
     <main>
       <section id="rute">
         <div class="desk">
-          <div class="city">
-            <svg viewBox="0 0 24 24">
-              <path d="M20 10Q20 15 12 22Q4 15 4 10a8 8 0 1 1 16 0Z" />
-              <circle cx="12" cy="10" r="3" /></svg
-            >Balikpapan <time id="clock"></time>
+          <div class="ticketHead">
+            <div class="city">Balikpapan <time id="clock"></time></div>
+            <h1>Jemputan<br /><span>sekolah.</span></h1>
+            <div class="stamp">
+              <small>Rute</small><strong id="number"></strong>
+            </div>
           </div>
-          <h1>Jemputan<br /><span>sekolah.</span></h1>
-          <p>Pilih rute anak untuk cek jam jemput dan biaya langganan.</p>
           <form id="finder">
             <label
               ><span>Dari</span
@@ -76,7 +76,19 @@
                 <option>Pulang saja</option>
               </select></label
             >
-            <button>Cek tarif <span aria-hidden="true">→</span></button>
+            <label
+              ><span>Paket</span
+              ><select id="plan" aria-label="Paket">
+                <option>20 hari sekolah</option>
+                <option>Harian</option>
+              </select></label
+            >
+            <div class="tear"></div>
+            <div class="price" aria-live="polite">
+              <div>Tarif per anak<strong id="cost"></strong></div>
+              <div id="when"></div>
+            </div>
+            <button>Pilih tanggal <span aria-hidden="true">→</span></button>
           </form>
         </div>
         <div class="map">
@@ -241,57 +253,9 @@
           </div>
         </div>
       </section>
-      <section id="cara">
-        <div>
-          <h2>Jam berapa<br />Nara sampai?</h2>
-          <p>
-            Begini kabar yang diterima orang tua saat Nara berangkat dari
-            Balikpapan Baru.
-          </p>
-          <button data-open="trip">Ikuti perjalanan Nara ↗</button>
-        </div>
-        <div id="steps"></div>
-      </section>
-      <section id="bantuan">
-        <h2>Sering ditanyakan</h2>
-        <div>
-          <details>
-            <summary>Kalau anak izin, bagaimana?</summary>
-            <p>
-              Buka Portal Orang Tua, pilih Jadwal lalu tandai hari saat anak
-              tidak ikut. Izin bisa dibatalkan dari menu yang sama.
-            </p>
-          </details>
-          <details>
-            <summary>Siapa yang boleh menerima anak?</summary>
-            <p>
-              Di demo ini orang tua memilih penerima dari daftar keluarga.
-              Pengemudi mencocokkan penerima dan memasukkan PIN dari portal saat
-              tiba. Jika data tidak cocok, serah terima ditunda dan pengemudi
-              bisa melapor ke operator.
-            </p>
-          </details>
-          <details>
-            <summary>Apa bedanya paket harian dan bulanan?</summary>
-            <p>
-              Paket harian berlaku untuk satu tanggal. Paket bulanan mencakup 20
-              hari sekolah mulai dari tanggal pilihan, tanpa Sabtu dan Minggu.
-              Izin tidak mengubah harga paket.
-            </p>
-          </details>
-          <details>
-            <summary>Apakah sudah bisa pesan sungguhan?</summary>
-            <p>
-              Ini proyek portofolio. Nama, sekolah, waktu, lokasi, harga, dan
-              transaksi hanya contoh. Semua perubahan disimpan di browser ini.
-              Hindari memasukkan data pribadi.
-            </p>
-          </details>
-        </div>
-      </section>
     </main>
     <footer>
-      <strong>ksyncode</strong><span>Demo antar jemput sekolah</span
+      <span>Demo ksyncode · Data hanya tersimpan di browser ini.</span
       ><button data-open="driver">Pengemudi</button
       ><button data-open="ops">Operator</button
       ><button data-open="reset">Reset demo</button>
