@@ -1,6 +1,6 @@
 # ksyncode • Antar jemput sekolah
 
-Demo portofolio berbahasa Indonesia. Jalankan dengan `python -m http.server 8000 --directory public` lalu buka http://localhost:8000. Vercel menyajikan direktori public. Semua aset disimpan di GitHub termasuk panorama ilustrasi generatif dan Plus Jakarta Sans (OFL).
+Demo portofolio berbahasa Indonesia. Jalankan dengan `python -m http.server 8000 --directory public` lalu buka http://localhost:8000. Vercel menyajikan direktori public. Peta SVG, animasi dan font Plus Jakarta Sans (OFL) disimpan di GitHub. Peta dibuat khusus sebagai diagram simulasi, tanpa koordinat nyata atau layanan peta eksternal. Gunakan tombol putar atau geser penanda waktu. Untuk pulang pergi, pratinjau menunjukkan perjalanan berangkat.
 
 ## Tur demo
 

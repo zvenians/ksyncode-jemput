@@ -3,143 +3,252 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>ksyncode • Antar Jemput Anak Sekolah Balikpapan</title>
+    <title>ksyncode — Jemputan sekolah Balikpapan</title>
     <meta
       name="description"
-      content="Coba rute, hitung biaya antar jemput sekolah di Balikpapan dan pantau perjalanan dalam demo interaktif ksyncode."
+      content="Pilih titik jemput, lihat simulasi rute dan hitung biaya antar jemput sekolah di Balikpapan."
     />
-    <link rel="preload" href="jakarta.ttf" as="font" crossorigin />
+    <link rel="preload" as="font" href="jakarta.ttf" crossorigin />
     <link rel="stylesheet" href="style.css" />
     <script defer src="app.js"></script>
+    <script defer src="route.js"></script>
   </head>
   <body>
-    <header id="atas">
-      <img
-        class="art"
-        src="pagi.webp"
-        alt="Ilustrasi mobil jemputan kuning di jalan perbukitan Balikpapan"
-        fetchpriority="high"
-      />
-      <nav>
-        <a class="logo" href="#atas"
-          ><svg viewBox="0 0 56 48" aria-hidden="true">
-            <g stroke="currentColor" stroke-width="3.6" stroke-linejoin="round">
-              <path
-                fill="#ffbf26"
-                d="M6 36V13Q6 6 13 6H36Q41 6 43 11L50 24V36Z"
-              />
-              <path fill="white" d="M12 13H23V24H12ZM30 13H43L49 24H30Z" />
-              <circle cx="16" cy="37" r="5" />
-              <circle cx="41" cy="37" r="5" />
-            </g></svg
-          >ksyncode</a
-        >
-        <div id="links">
-          <a href="#atas">Beranda</a><a href="#rute">Rute & Tarif</a
-          ><a href="#cara">Cara Kerja</a><a href="#bantuan">Bantuan</a>
-        </div>
-        <button class="dark" data-open="family">
-          <svg viewBox="0 0 24 24">
-            <circle cx="12" cy="8" r="4" />
-            <path d="M4 21a8 8 0 0 1 16 0" /></svg
-          >Portal Orang Tua
-        </button>
-        <button
-          id="menu"
-          aria-label="Menu"
-          aria-expanded="false"
-          aria-controls="links"
-        >
-          ☰
-        </button>
-      </nav>
-      <div class="intro">
-        <div class="location">
-          <svg viewBox="0 0 24 24">
-            <path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z" />
-            <circle cx="12" cy="10" r="2.8" /></svg
-          >Balikpapan, Kalimantan Timur
-        </div>
-        <h1>
-          Antar jemput<br />anak
-          <span
-            >sekolah<svg viewBox="0 0 300 24" preserveAspectRatio="none">
-              <path
-                fill="#ffbc14"
-                d="M1 19Q119 -8 280 7Q305 10 294 17Q159 10 5 24Z"
-              /></svg></span
-          >.
-        </h1>
-        <p>
-          Atur jadwal jemput dan pantau perjalanan anak dari depan rumah sampai
-          gerbang sekolah.
-        </p>
-        <div class="actions">
-          <a class="btn" href="#rute"
-            >Cek Rute & Tarif
-            <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></svg></a
-          ><button class="plain" data-open="trip">
-            <svg viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="10" />
-              <path fill="currentColor" d="M10 8l6 4-6 4Z" /></svg
-            >Lihat Demo
-          </button>
-        </div>
+    <nav>
+      <a href="#rute" class="brand" aria-label="ksyncode"
+        ><svg viewBox="0 0 48 42" aria-hidden="true">
+          <path
+            fill="#174bf4"
+            d="M0 8Q1 2 7 2h31q6 0 7 7l2 21q0 5-5 5H4q-4 0-4-5Z"
+          />
+          <path fill="white" d="M6 9h12v11H6zm17 0h16l2 11H23z" />
+          <circle cx="10" cy="34" r="6" />
+          <circle cx="36" cy="34" r="6" />
+          <path
+            d="M10 25q12 9 25 0"
+            fill="none"
+            stroke="#fff"
+            stroke-width="2.6"
+          /></svg
+        >ksyncode</a
+      >
+      <div id="links">
+        <a href="#rute">Rute & tarif</a><a href="#cara">Cara kerja</a
+        ><a href="#bantuan">Bantuan</a>
       </div>
-      <svg class="plane" viewBox="0 0 180 105" aria-hidden="true">
-        <path
-          d="M2 101C64 102 102 37 69 46S75 105 127 39"
-          stroke-dasharray="5 6"
-          stroke-width="2"
-        />
-        <path fill="#fffdf4" d="M108 23 174 4 153 58 137 39 121 49 124 33Z" />
-        <path d="m124 33 50-29-37 35-16 10Z" fill="#ffc328" />
-      </svg>
-    </header>
+      <button data-open="family" class="dark">
+        Portal Orang Tua <span aria-hidden="true">↗</span>
+      </button>
+      <button
+        id="menu"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="links"
+      >
+        ☰
+      </button>
+    </nav>
     <main>
       <section id="rute">
-        <div class="heading">
-          <h2>Mau dijemput di mana?</h2>
-          <small>Simulasi tarif • Balikpapan</small>
-        </div>
-        <form id="finder">
-          <label
-            ><svg viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="8" />
-              <circle cx="12" cy="12" r="3" />
-              <path d="M12 1v3m0 16v3M1 12h3m16 0h3" /></svg
-            >Area jemput<select id="area" required></select
-          ></label>
-          <label
-            ><svg viewBox="0 0 24 24">
-              <path d="M2 9 12 2l10 7v12H2ZM9 21v-7h6v7" />
-              <circle cx="12" cy="9" r="1" /></svg
-            >Sekolah tujuan<select id="school" required></select
-          ></label>
-          <label
-            ><svg viewBox="0 0 24 24"><path d="M3 7h18l-4-4M21 17H3l4 4" /></svg
-            >Jenis perjalanan<select id="kind">
-              <option>Pulang pergi</option>
-              <option>Berangkat saja</option>
-              <option>Pulang saja</option>
-            </select></label
-          >
-          <button class="dark">
+        <div class="desk">
+          <div class="city">
             <svg viewBox="0 0 24 24">
-              <circle cx="10" cy="10" r="7" />
-              <path d="m15 15 6 6" /></svg
-            >Cari Rute
-          </button>
-        </form>
+              <path d="M20 10Q20 15 12 22Q4 15 4 10a8 8 0 1 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" /></svg
+            >Balikpapan <time id="clock"></time>
+          </div>
+          <h1>Jemputan<br /><span>sekolah.</span></h1>
+          <p>Pilih rute anak untuk cek jam jemput dan biaya langganan.</p>
+          <form id="finder">
+            <label
+              ><span>Dari</span
+              ><select id="area" aria-label="Area rumah"></select
+            ></label>
+            <label
+              ><span>Ke</span
+              ><select id="school" aria-label="Sekolah"></select
+            ></label>
+            <label
+              ><span>Jadwal</span
+              ><select id="kind" aria-label="Jadwal">
+                <option>Pulang pergi</option>
+                <option>Berangkat saja</option>
+                <option>Pulang saja</option>
+              </select></label
+            >
+            <button>Cek tarif <span aria-hidden="true">→</span></button>
+          </form>
+        </div>
+        <div class="map">
+          <div class="atlas">
+            <svg class="town" viewBox="0 0 800 700" aria-hidden="true">
+              <defs>
+                <pattern
+                  id="grid"
+                  width="115"
+                  height="78"
+                  patternUnits="userSpaceOnUse"
+                  patternTransform="rotate(-21)"
+                >
+                  <rect width="115" height="78" fill="#e8e9df" />
+                  <path
+                    d="M0 0H115V78H0ZM45 0V78M45 39H115"
+                    stroke="#fcfcf6"
+                    stroke-width="5"
+                    fill="none"
+                  />
+                  <path
+                    d="M8 9h27v15H8zM8 29h14v39H8zM26 31h10v35H26zM52 8h19v23H52zM76 8h31v23H76zM53 47h36v23H53zM94 46h12v24H94z"
+                    fill="#dedfd6"
+                  />
+                </pattern>
+                <pattern
+                  id="east"
+                  width="130"
+                  height="100"
+                  patternUnits="userSpaceOnUse"
+                  patternTransform="rotate(25)"
+                >
+                  <rect width="130" height="100" fill="#e5e7dc" />
+                  <path
+                    d="M0 0H130V100H0ZM0 51H130M92 0V51M35 51v49"
+                    stroke="white"
+                    stroke-width="6"
+                    fill="none"
+                  />
+                  <path
+                    d="M11 9H80V41H11zM44 62h36v28H44zM86 62h35v28H86Z"
+                    fill="#dcdfd4"
+                  />
+                </pattern>
+                <g id="roads" fill="none">
+                  <path
+                    d="M-330 610L140 453Q272 390 250 240L209 -55L-230 -263M-300 83L165 28Q325 10 417 123L610 360Q698 454 974 510M800 -205L672 83L600 212Q567 264 574 327L592 503L901 809M-300 321L200 137Q328 90 312 -186M-290 795L432 528Q594 469 794 343L1003 199M383 840L360 641L396 386L451 213L462 -235"
+                  />
+                  <path
+                    d="M-60 -180L91 199L122 288L-99 385M264 402L351 422L589 328L982 64M807 72L512 -48M770 730L707 495L479 389L364 197L328 -120M953 631L714 604L550 675L480 525L393 298L-30 463"
+                  />
+                </g>
+                <g id="tree">
+                  <circle r="9" fill="#94cca0" />
+                  <circle r="7" cy="-3" fill="#afdbad" />
+                </g>
+              </defs>
+              <rect
+                x="-600"
+                y="-500"
+                width="2000"
+                height="1700"
+                fill="url(#grid)"
+              />
+              <path
+                d="M327 -500L417 123L610 360L592 503L951 1000H1500V-500Z"
+                fill="url(#east)"
+              />
+              <path
+                fill="#c2dfb8"
+                d="M-200 181Q53 153 94 206L125 275L-120 363ZM238 169L356 122L398 196L284 244ZM615 177L699 17L820 81L720 230ZM424 553L539 507L573 604L467 650ZM57 561L160 522L178 571L77 606Z"
+              />
+              <g id="grove"></g>
+              <path
+                d="M543 -120Q398 72 526 223T475 425Q426 452 505 575T442 847"
+                stroke="#a7d9f6"
+                stroke-width="25"
+                fill="none"
+              />
+              <use href="#roads" stroke="#d4d6ca" stroke-width="18" />
+              <use href="#roads" stroke="white" stroke-width="15" />
+              <path
+                d="M-300 652L-38 559L53 579L82 607L161 585L208 613L316 589L359 662L451 650L536 613L586 663L630 643L734 692L794 597L960 604L1400 740V1250H-300Z"
+                fill="#aedcfa"
+                stroke="#91cce7"
+                stroke-width="3"
+              />
+              <g
+                fill="#677468"
+                font-size="13"
+                font-weight="750"
+                letter-spacing="3"
+                text-anchor="middle"
+              >
+                <text x="124" y="156">GUNUNG SARI</text>
+                <text x="660" y="447">DAMAI</text>
+                <text x="324" y="560">KLANDASAN</text>
+                <text x="477" y="60">BATU AMPAR</text>
+              </g>
+              <use
+                href="#route"
+                stroke="#fff"
+                stroke-width="21"
+                fill="none"
+                stroke-linecap="round"
+              />
+              <path
+                id="route"
+                stroke="#194cf6"
+                stroke-width="12"
+                fill="none"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              />
+              <path
+                id="done"
+                stroke="#122c93"
+                stroke-width="12"
+                fill="none"
+                stroke-linecap="round"
+              />
+            </svg>
+            <div id="home" class="station"><b></b></div>
+            <div id="campus" class="station"><b></b></div>
+            <div id="bus">
+              <svg viewBox="0 0 110 82" aria-hidden="true">
+                <g stroke="#fff" stroke-width="11" stroke-linejoin="round">
+                  <path
+                    d="M6 54V20Q6 10 16 10H76Q83 10 86 18L97 39Q104 41 104 50V62H6Z"
+                  />
+                  <circle cx="26" cy="62" r="11" />
+                  <circle cx="84" cy="62" r="11" />
+                </g>
+                <g stroke="#142035" stroke-width="3.5" stroke-linejoin="round">
+                  <path
+                    d="M6 54V20Q6 10 16 10H76Q83 10 86 18L97 39Q104 41 104 50V62H6Z"
+                    fill="#ffbf25"
+                  />
+                  <path
+                    d="M14 19h16v17H14zm24 0h16v17H38zm25 0h16l9 17H63Z"
+                    fill="#faf8ec"
+                  />
+                  <path d="M7 45H54M97 49h6" fill="none" />
+                  <circle cx="26" cy="62" r="11" />
+                  <circle cx="84" cy="62" r="11" />
+                </g>
+                <circle cx="26" cy="62" r="4" fill="white" />
+                <circle cx="84" cy="62" r="4" fill="white" />
+              </svg>
+            </div>
+          </div>
+          <div class="player">
+            <button id="play" aria-label="Putar simulasi">▶</button>
+            <div><small>Simulasi rute</small><strong id="status"></strong></div>
+            <input
+              type="range"
+              value="40"
+              max="100"
+              aria-label="Posisi jemputan"
+              id="travel"
+            /><output id="eta"></output>
+          </div>
+        </div>
       </section>
       <section id="cara">
         <div>
-          <h2>Dari rumah sampai bel masuk.</h2>
+          <h2>Jam berapa<br />Nara sampai?</h2>
           <p>
-            Ikuti perjalanan pagi Nara. Pilih salah satu waktu untuk melihat
-            kabar yang diterima keluarga.
+            Begini kabar yang diterima orang tua saat Nara berangkat dari
+            Balikpapan Baru.
           </p>
-          <button class="dark" data-open="trip">Pantau perjalanan</button>
+          <button data-open="trip">Ikuti perjalanan Nara ↗</button>
         </div>
         <div id="steps"></div>
       </section>

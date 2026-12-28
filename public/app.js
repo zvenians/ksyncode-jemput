@@ -126,7 +126,10 @@ function quote() {
     si = $("school").selectedIndex,
     k = $("kind").selectedIndex;
   const fare = (18000 + 2000 * Math.abs(ai - si)) * (k ? 1 : 1.6);
-  const route = areas[ai] + " ↔ " + schools[si],
+  const route =
+      k === 2
+        ? schools[si] + " → " + areas[ai]
+        : areas[ai] + (k ? " → " : " ↔ ") + schools[si],
     kind = $("kind").value;
   const pickup = [
     "06.15",
